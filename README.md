@@ -1,6 +1,6 @@
 # AI 热点日报 · 每日自动推送
 
-每天北京时间 **08:30** 自动抓取 [AI HOT](https://aihot.virxact.com) 过去 24 小时的精选热点 + 当前最热话题 Top3，汇总成日报推送到**企业微信群**。每条都带原始来源链接。跑在 GitHub Actions 上，电脑关机照常推送。
+每天北京时间 **08:30** 自动抓取 [AI HOT](https://aihot.news) 过去 24 小时的精选热点 + 当前最热话题 Top3，汇总成日报推送到**企业微信群**。每条都带原始来源链接。跑在 GitHub Actions 上，电脑关机照常推送。
 
 ## 特点
 
@@ -85,7 +85,7 @@ GitHub Actions 对**公开仓库免费且不限时长**；私有仓库 Free 套�
 
 ## 开源协议
 
-本项目以 [MIT License](./LICENSE) 发布。日报内容来自 [AI HOT](https://aihot.virxact.com)，第三方原文版权归原作者所有；转载或二次分发请遵守各来源站点协议。
+本项目以 [MIT License](./LICENSE) 发布。日报内容来自 [AI HOT](https://aihot.news)，第三方原文版权归原作者所有；转载或二次分发请遵守各来源站点协议。
 
 ## 目录
 
@@ -97,4 +97,4 @@ state/pushed_ids.json         # 去重记录（自动维护）
 
 ## 数据来源
 
-内容来自 [AI HOT](https://aihot.virxact.com)，第三方原文版权归原作者。
+内容来自 [AI HOT](https://aihot.news)，第三方原文版权归原作者。

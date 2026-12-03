@@ -1,9 +1,34 @@
-"""离线分片回归测试，不请求 API、不发送消息、不改去重状态。"""
+"""离线回归测试，不请求 API、不发送消息、不改去重状态。"""
 
+import gzip
 import unittest
 from unittest.mock import patch
 
 from scripts import aihot_daily as digest
+
+
+class HttpGetJsonTests(unittest.TestCase):
+    def test_requests_and_decodes_gzip_json(self):
+        url = "https://aihot.news/api/v1/items"
+        with patch.object(digest.urllib.request, "urlopen") as urlopen:
+            response = urlopen.return_value.__enter__.return_value
+            response.headers = {"Content-Encoding": "gzip"}
+            response.read.return_value = gzip.compress('{"title":"热点"}'.encode("utf-8"))
+
+            self.assertEqual(digest.http_get_json(url), {"title": "热点"})
+
+            request = urlopen.call_args.args[0]
+            self.assertEqual(request.full_url, url)
+            self.assertEqual(request.get_header("Accept-encoding"), "gzip")
+            self.assertEqual(urlopen.call_args.kwargs["timeout"], digest.HTTP_TIMEOUT)
+
+    def test_parses_uncompressed_json(self):
+        with patch.object(digest.urllib.request, "urlopen") as urlopen:
+            response = urlopen.return_value.__enter__.return_value
+            response.headers = {}
+            response.read.return_value = b'{"items": []}'
+
+            self.assertEqual(digest.http_get_json("https://aihot.news/api/v1/items"), {"items": []})
 
 
 class PackChunksTests(unittest.TestCase):

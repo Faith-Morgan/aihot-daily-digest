@@ -19,6 +19,7 @@ AI HOT 每日热点 -> 汇总 -> 推送到微信（企业微信群机器人 / Pu
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import sys
@@ -30,8 +31,8 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- 常量
 
-BASE = "https://aihot.virxact.com"
-UA = "aihot-skill/1.2.1 (+https://aihot.virxact.com/aihot-skill/)"
+BASE = "https://aihot.news"
+UA = "aihot-daily-digest/1.0 (+https://github.com/Faith-Morgan/aihot-daily-digest)"
 
 # 中国自 1991 年起不使用夏令时，UTC+8 恒定。
 # 用固定偏移而非 zoneinfo，避免精简镜像缺 tzdata 的坑。
@@ -68,9 +69,20 @@ def log(msg: str) -> None:
 
 
 def http_get_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA,
+            "Accept": "application/json",
+            "Accept-Encoding": "gzip",
+        },
+    )
     with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        body = resp.read()
+        # urllib 不会自动解压；未压缩的响应仍按原样解析。
+        if resp.headers.get("Content-Encoding", "").strip().lower() == "gzip":
+            body = gzip.decompress(body)
+        return json.loads(body.decode("utf-8"))
 
 
 def bytelen(s: str) -> int:
